@@ -12,7 +12,7 @@ class StorepassesRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -23,7 +23,14 @@ class StorepassesRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'name'                          => ['required', 'string', 'max:255'],
+            'slug'                          => ['required', 'string', 'max:255', 'unique:territories,slug'],
+            'is_global'                     => ['required', 'boolean'],
+            'price_category'                => ['nullable', 'string', 'size:1'],
+            'description'                   => ['nullable', 'string'],
+            'flag_path'                     => ['nullable', 'string', 'max:255'],
+            'image_path'                    => ['nullable', 'string', 'max:255'],
+            'requires_european_residency' => ['sometimes', 'boolean'],
         ];
     }
 }

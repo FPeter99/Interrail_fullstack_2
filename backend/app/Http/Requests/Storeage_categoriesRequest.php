@@ -12,7 +12,7 @@ class Storeage_categoriesRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -23,7 +23,8 @@ class Storeage_categoriesRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'code' => ['required', 'string', 'max:50', 'unique:age_categories,code'],
+            'name' => ['required', 'string', 'max:255'],
         ];
     }
 }

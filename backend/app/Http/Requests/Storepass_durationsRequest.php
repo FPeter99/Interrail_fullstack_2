@@ -4,6 +4,7 @@ namespace App\Http\Requests;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class Storepass_durationsRequest extends FormRequest
 {
@@ -12,7 +13,7 @@ class Storepass_durationsRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -23,7 +24,10 @@ class Storepass_durationsRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'pass_type'            => ['required', Rule::in(['flexi', 'continuous'])],
+            'travel_days'          => ['nullable', 'integer', 'min:1', 'max:365'],
+            'validity_period_days' => ['required', 'integer', 'min:1', 'max:365'],
+            'display_label'        => ['required', 'string', 'max:255'],
         ];
     }
 }

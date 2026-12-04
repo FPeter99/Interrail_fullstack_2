@@ -2,28 +2,35 @@
 
 namespace App\Http\Requests;
 
-use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
-class UpdatepassesRequest extends FormRequest
+class UpdateterritoriesRequest extends FormRequest
 {
-    /**
-     * Determine if the user is authorized to make this request.
-     */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
-    /**
-     * Get the validation rules that apply to the request.
-     *
-     * @return array<string, ValidationRule|array<mixed>|string>
-     */
     public function rules(): array
     {
+        $territoryId = $this->route('territory')?->id ?? $this->route('territory');
+
         return [
-            //
+            'name'                          => ['sometimes', 'required', 'string', 'max:255'],
+            'slug'                          => [
+                'sometimes',
+                'required',
+                'string',
+                'max:255',
+                Rule::unique('territories', 'slug')->ignore($territoryId),
+            ],
+            'is_global'                     => ['sometimes', 'required', 'boolean'],
+            'price_category'                => ['sometimes', 'nullable', 'string', 'size:1'],
+            'description'                   => ['sometimes', 'nullable', 'string'],
+            'flag_path'                     => ['sometimes', 'nullable', 'string', 'max:255'],
+            'image_path'                    => ['sometimes', 'nullable', 'string', 'max:255'],
+            'requires_european_residency' => ['sometimes', 'boolean'],
         ];
     }
 }
