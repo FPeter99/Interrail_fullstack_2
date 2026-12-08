@@ -3,9 +3,8 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Validation\Rule;
 
-class UpdateterritoriesRequest extends FormRequest
+class UpdatepassesRequest extends FormRequest
 {
     public function authorize(): bool
     {
@@ -14,23 +13,12 @@ class UpdateterritoriesRequest extends FormRequest
 
     public function rules(): array
     {
-        $territoryId = $this->route('territory')?->id ?? $this->route('territory');
-
         return [
-            'name'                          => ['sometimes', 'required', 'string', 'max:255'],
-            'slug'                          => [
-                'sometimes',
-                'required',
-                'string',
-                'max:255',
-                Rule::unique('territories', 'slug')->ignore($territoryId),
-            ],
-            'is_global'                     => ['sometimes', 'required', 'boolean'],
-            'price_category'                => ['sometimes', 'nullable', 'string', 'size:1'],
-            'description'                   => ['sometimes', 'nullable', 'string'],
-            'flag_path'                     => ['sometimes', 'nullable', 'string', 'max:255'],
-            'image_path'                    => ['sometimes', 'nullable', 'string', 'max:255'],
-            'requires_european_residency' => ['sometimes', 'boolean'],
+            'territory_id'     => ['sometimes', 'required', 'integer', 'exists:territories,id'],
+            'pass_duration_id' => ['sometimes', 'required', 'integer', 'exists:pass_durations,id'],
+            'age_category_id'  => ['sometimes', 'required', 'integer', 'exists:age_categories,id'],
+            'travel_class'     => ['sometimes', 'required', 'in:1st,2nd'],
+            'price_eur'        => ['sometimes', 'required', 'numeric', 'min:0', 'max:999999.99'],
         ];
     }
-}
+} 

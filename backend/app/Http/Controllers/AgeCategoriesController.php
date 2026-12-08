@@ -5,46 +5,40 @@ namespace App\Http\Controllers;
 use App\Http\Requests\Storeage_categoriesRequest;
 use App\Http\Requests\Updateage_categoriesRequest;
 use App\Models\age_categories;
+use Illuminate\Http\JsonResponse;
 
 class AgeCategoriesController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
+    public function index(): JsonResponse
     {
-        //
+        return response()->json(age_categories::orderBy('id')->get());
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Storeage_categoriesRequest $request)
+    public function store(Storeage_categoriesRequest $request): JsonResponse
     {
-        //
+        $category = age_categories::create($request->validated());
+
+        return response()->json($category, 201);
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(age_categories $age_categories)
+    public function show(age_categories $ageCategory): JsonResponse
     {
-        //
+        $ageCategory->load(['passes.territory', 'passes.duration']);
+
+        return response()->json($ageCategory);
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Updateage_categoriesRequest $request, age_categories $age_categories)
+    public function update(Updateage_categoriesRequest $request, age_categories $ageCategory): JsonResponse
     {
-        //
+        $ageCategory->update($request->validated());
+
+        return response()->json($ageCategory->fresh());
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(age_categories $age_categories)
+    public function destroy(age_categories $ageCategory): JsonResponse
     {
-        //
+        $ageCategory->delete();
+
+        return response()->json(null, 204);
     }
 }
